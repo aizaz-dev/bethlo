@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Church Website (Next.js)
 
-## Getting Started
+A responsive website for a local church, built with Next.js and the App Router. Visitors can read about the church, see upcoming events, browse the photo gallery, and send a message or a prayer request from the site.
 
-First, run the development server:
+**Live demo:** [bethlo.vercel.app](https://bethlo.vercel.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- About section with introduction, beliefs and communication pages
+- Event calendar and photo gallery
+- Contact form and prayer request form, sent by email through API routes
+- Light and dark theme switcher
+- Smooth page and section animations
+- Fully responsive layout for phones, tablets and desktops
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React |
+| Styling and motion | Tailwind CSS, Framer Motion |
+| Theming | next-themes |
+| Email | Nodemailer (SMTP) or Resend |
+| Icons | Lucide, React Icons |
+| Hosting | Vercel |
+
+## Project structure
+
+```
+src/app/
+├── about/          # introduction, belief, communication
+├── calendar/       # upcoming events
+├── gallery/        # photo gallery
+├── contact/        # contact and prayer request forms
+└── api/
+    ├── contact/    # sends contact form messages
+    └── prayer/     # sends prayer requests
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+git clone https://github.com/aizaz-dev/bethlo.git
+cd bethlo
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open http://localhost:3000.
 
-## Learn More
+### Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+Create a `.env.local` file for the email forms:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+NEXT_PUBLIC_SITE_URL=
+SMTP_HOST=
+SMTP_PORT=
+SMTP_SECURE=
+SMTP_USER=
+SMTP_PASS=
+SMTP_FROM=
+# or, to send with Resend instead
+RESEND_API_KEY=
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Author
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by [Azaz Khan](https://github.com/aizaz-dev) at [Athena Sols](https://athenasols.com).
